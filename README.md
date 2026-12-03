@@ -21,33 +21,29 @@ Projektin tavoitteena on tutustua reitinhakualgoritmien toimintaan ja vertailla 
 
 Projektin suorittamiseen tarvitaan Python ja Poetry.
 
-Kloonaa ensin repositorio:
+## Kloonaa ensin repositorio:
 
 git clone https://github.com/saloaaro/Algoritmit-ja-Tekoaly-Harjoitustyo-.git
 
-Siirry projektihakemistoon:
+## Siirry projektihakemistoon:
 
 cd Algoritmit-ja-Tekoaly-Harjoitustyo-/pathfinding-lab
 
-Asenna projektin riippuvuudet:
+## Asenna projektin riippuvuudet:
 
 poetry install
 
-Ohjelman käynnistäminen
-
-Käynnistä sovellus projektihakemistossa seuraavalla komennolla:
+## Ohjelman käynnistäminen
 
 poetry run python -m pathfinding_lab.visualizer
 
-Oikealla painikkeella poistetaan este ruudukolta.
-
 # Testien suorittaminen
 
-Projektin yksikkötestit suoritetaan projektihakemistossa seuraavalla komennolla:
+## Projektin yksikkötestit suoritetaan projektihakemistossa seuraavalla komennolla:
 
 poetry run python -m unittest discover -s tests -v
 
-Testikattavuuden voi mitata komennoilla:
+## Testikattavuuden voi mitata komennoilla:
 
 poetry run coverage run -m unittest discover -s tests
 poetry run coverage report -m
