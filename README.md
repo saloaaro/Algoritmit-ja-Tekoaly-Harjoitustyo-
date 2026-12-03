@@ -51,3 +51,8 @@ Testikattavuuden voi mitata komennoilla:
 
 poetry run coverage run -m unittest discover -s tests
 poetry run coverage report -m
+
+# Kuvakaappaus
+
+<img width="1615" height="1007" alt="kuva" src="https://github.com/user-attachments/assets/2a786d6d-b29a-4cdf-8500-39d60787ade0" />
+
