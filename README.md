@@ -8,6 +8,15 @@ Sovelluksessa reitinhakua tarkastellaan ruudukolla, jossa käyttäjä voi määr
 
 Projektin tavoitteena on tutustua reitinhakualgoritmien toimintaan ja vertailla niiden suorituskykyä erilaisissa tilanteissa.
 
+# Dokumentaatio
+
+## Dokumentaatio
+
+- [Käyttöohjeet](pathfinding-lab/dokumentaatio/kayttoohjeet.md)
+- [Toteutusraportti](pathfinding-lab/dokumentaatio/toteutusraportti.md)
+- [Testausraportti](pathfinding-lab/dokumentaatio/testausraportti.md)
+- [Viikkoraportit](pathfinding-lab/dokumentaatio/viikkoraportit/)
+
 # Asennus ja käynnistys
 
 Projektin suorittamiseen tarvitaan Python ja Poetry.
