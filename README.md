@@ -13,7 +13,7 @@ Projektin tavoitteena on tutustua reitinhakualgoritmien toimintaan ja vertailla 
 - [Käyttöohjeet](pathfinding-lab/dokumentaatio/kayttoohjeet.md)
 - [Toteutusraportti](pathfinding-lab/dokumentaatio/toteutusraportti.md)
 - [Testausraportti](pathfinding-lab/dokumentaatio/testausraportti.md)
-- [Testausraportti](pathfinding-lab/dokumentaatio/vaatimusmaarittely.md)
+- [Vaatimusmäärittely](pathfinding-lab/dokumentaatio/vaatimusmaarittely.md)
 - [Viikkoraportit](pathfinding-lab/dokumentaatio/viikkoraportit/)
 
 
