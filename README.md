@@ -46,6 +46,7 @@ poetry run python -m unittest discover -s tests -v
 ## Testikattavuuden voi mitata komennoilla:
 
 poetry run coverage run -m unittest discover -s tests
+
 poetry run coverage report -m
 
 # Kuvakaappaus
