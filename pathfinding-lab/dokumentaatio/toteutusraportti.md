@@ -10,9 +10,11 @@ Ruudukko koostuu kaksiulotteisista koordinaateista, ja esteiden sijainnit tallen
 
 ## Algoritmien aikavaativuudet ja suorituskyky
 
-A*-algoritmin toimintaan vaikuttavat erityisesti tutkittavien ruutujen määrä ja prioriteettijonon käsittely. Prioriteettijonon alkioiden lisääminen ja poistaminen toimii aikavaativuudella O(log n), missä n on jonon koko. A*:n kokonaisaikavaativuus riippuu heuristiikasta ja ruudukon rakenteesta. Pahimmassa tapauksessa se voi tutkia suuren osan ruudukosta.
+A*-algoritmin suorituskykyyn vaikuttavat erityisesti tutkittavien ruutujen määrä ja niiden käsittely. Algoritmi käyttää `heapq`-kirjaston kekorakennetta, jonka avulla seuraava tutkittava ruutu valitaan tehokkaasti. Alkion lisääminen ja poistaminen keosta vie O(log V) aikaa, missä V tarkoittaa ruutujen määrää. Koska jokaisella ruudulla on enintään neljä naapuria, A*-algoritmin aikavaativuus on tässä ruudukossa O(V log V), kun kukin ruutu käsitellään enintään kerran.
 
-Fringe Search käyttää kustannusrajoihin perustuvaa käsittelyä prioriteettijonon sijaan. Sen suorituskykyyn vaikuttavat muun muassa käsittelykierrosten määrä ja ruutujen mahdollinen uudelleenkäsittely. Molempien algoritmien suorituskykyä voidaan vertailla sovelluksen mittaustoiminnolla, joka suorittaa algoritmit useita kertoja ja laskee suoritusaikojen keskiarvon.
+Fringe Search käyttää kekorakenteen sijaan listoja, joissa ruutuja käsitellään kustannusrajan perusteella. Listaan lisääminen on nopeaa, mutta alkion poistaminen listan alusta (`pop(0)`) on hitaampaa, koska muut alkiot siirtyvät sen jälkeen yhden paikan vasemmalle. Myös listan sisältämien duplikaattien poistaminen vaatii listan läpikäyntiä. Näillä asioilla on vaikutusta algoritmin suoritusaikaan etenkin silloin, kun listoissa on paljon alkioita.
+
+Molempien algoritmien suorituskyky riippuu ruudukon koosta ja esteiden sijoittelusta. Myös löydettävän reitin pituus ja algoritmin tutkimien ruutujen määrä vaikuttavat siihen, kuinka kauan haku kestää.
 
 ## Käytettävyys ja visualisointi
 

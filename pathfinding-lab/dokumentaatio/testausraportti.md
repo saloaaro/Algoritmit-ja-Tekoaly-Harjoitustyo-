@@ -79,8 +79,24 @@ Erityisesti testasin algoritmien vertailutoimintoa tilanteessa, jossa reittiä e
 
 Lisäksi testasin käyttöliittymän toimintaa eri kokoisilla ruudukoilla sekä ruudukon muokkaamista ja algoritmien käynnistämistä. Näissä testeissä ei havaittu ongelmia.
 
-## 7. Yhteenveto
+## 7. Algoritmien suorituskykyvertailu
 
-Testauksen perusteella ohjelman tärkeimmät toiminnot toimivat tällä hetkellä suunnitellusti. Kaikki 29 yksikkötestiä menivät läpi ja testikattavuudeksi saatiin 97 %. Erityisesti ruudukon ja reitinhakualgoritmien toiminta on testattu useilla erilaisilla tilanteilla.
+Vertailin A\*- ja Fringe Search -algoritmien suorituskykyä erillisellä Python-ohjelmalla (tests/benchmark_algorithms.py). Tarkoituksena oli selvittää, miten ruudukon koko ja esteiden määrä vaikuttavat algoritmien suoritusaikoihin.
 
-Käyttöliittymän toiminta ja algoritmien vertailu on lisäksi tarkistettu manuaalisesti. Testauksen aikana löytyneet pienet ongelmat on korjattu. Testausta on tarkoitus jatkaa vielä projektin seuraavien viikkojen aikana, kun ohjelmaa kehitetään eteenpäin.
+Testasin kolmea ruudukkokokoa (30 × 20, 50 × 50 ja 100 × 100) sekä neljää estetiheyttä (25 %, 50 %, 75 % ja 90 %). Jokaisella yhdistelmällä käytettiin viittä eri satunnaissiemenellä luotua karttaa. Kummallakin algoritmilla tehtiin 30 mittausta jokaista karttaa kohden.
+
+Tulosten perusteella Fringe Search oli nopeampi erityisesti suurilla ruudukoilla ja pienemmällä estetiheydellä. Suuremmilla estetiheyksillä A\* oli puolestaan usein hieman nopeampi. Erot olivat kuitenkin monessa tapauksessa melko pieniä.
+
+Molemmat algoritmit löysivät kaikista kartoista yhtä pitkän reitin ja tutkivat saman määrän ruutuja.
+
+Testauksen rajoitukset
+
+Testikarttoihin jätettiin aina vapaa reitti lähtöpisteestä maaliin. Reitti kulki ensin oikealle ja sitten alaspäin, joten kartat eivät edusta kaikkia mahdollisia sokkelorakenteita. Myös käytetty tietokone ja suoritusympäristö voivat vaikuttaa mittaustuloksiin.
+
+Testauksen perusteella sain kuitenkin hyvän käsityksen siitä, miten algoritmit suoriutuvat erikokoisilla ruudukoilla ja erilaisilla estetiheyksillä.
+
+## 8. Yhteenveto
+
+Testauksen perusteella ohjelman tärkeimmät toiminnot toimivat suunnitellusti. Kaikki 29 yksikkötestiä menivät läpi ja testikattavuudeksi saatiin 97 %. Ruudukon ja reitinhakualgoritmien toimintaa testattiin useilla erilaisilla tilanteilla.
+
+Käyttöliittymän toiminta ja algoritmien vertailu tarkistettiin lisäksi manuaalisesti. Suorituskykyvertailussa molemmat algoritmit löysivät kaikista testatuista kartoista reitin, ja niiden suoritusajoissa havaittiin eroja ruudukon koon ja estetiheyden mukaan. Testauksen aikana löytyneet ongelmat on korjattu.
