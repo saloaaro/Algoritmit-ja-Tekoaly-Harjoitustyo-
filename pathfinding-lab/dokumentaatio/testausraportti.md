@@ -79,24 +79,62 @@ Erityisesti testasin algoritmien vertailutoimintoa tilanteessa, jossa reittiä e
 
 Lisäksi testasin käyttöliittymän toimintaa eri kokoisilla ruudukoilla sekä ruudukon muokkaamista ja algoritmien käynnistämistä. Näissä testeissä ei havaittu ongelmia.
 
-## 7. Algoritmien suorituskykyvertailu
+## 7. Algoritmien suorituskyvyn vertailu
 
-Vertailin A\*- ja Fringe Search -algoritmien suorituskykyä erillisellä Python-ohjelmalla (tests/benchmark_algorithms.py). Tarkoituksena oli selvittää, miten ruudukon koko ja esteiden määrä vaikuttavat algoritmien suoritusaikoihin.
+Algoritmien suorituskykyä testattiin kahdella eri tavalla. Ensin käytettiin itse luotuja satunnaisia ruudukoita. Tämän lisäksi testattiin algoritmeja suurella MovingAI-tietokannan kartalla, jotta saatiin mukaan myös pidempiä ja haastavampia reitinhakutilanteita.
 
-Testasin kolmea ruudukkokokoa (30 × 20, 50 × 50 ja 100 × 100) sekä neljää estetiheyttä (25 %, 50 %, 75 % ja 90 %). Jokaisella yhdistelmällä käytettiin viittä eri satunnaissiemenellä luotua karttaa. Kummallakin algoritmilla tehtiin 30 mittausta jokaista karttaa kohden.
+### 7.1 Satunnaiset ruudukot
 
-Tulosten perusteella Fringe Search oli nopeampi erityisesti suurilla ruudukoilla ja pienemmällä estetiheydellä. Suuremmilla estetiheyksillä A\* oli puolestaan usein hieman nopeampi. Erot olivat kuitenkin monessa tapauksessa melko pieniä.
+Ensimmäisissä suorituskykytesteissä käytettiin kolmea erikokoista ruudukkoa:
 
-Molemmat algoritmit löysivät kaikista kartoista yhtä pitkän reitin ja tutkivat saman määrän ruutuja.
+- 30 × 20
+- 50 × 50
+- 100 × 100
 
-Testauksen rajoitukset
+Ruudukoissa kokeiltiin neljää eri estetiheyttä: 25 %, 50 %, 75 % ja 90 %. Jokaisesta koko- ja estetiheyden yhdistelmästä luotiin viisi erilaista ruudukkoa. Molemmilla algoritmeilla tehtiin 30 mittausta jokaisella ruudukolla.
 
-Testikarttoihin jätettiin aina vapaa reitti lähtöpisteestä maaliin. Reitti kulki ensin oikealle ja sitten alaspäin, joten kartat eivät edusta kaikkia mahdollisia sokkelorakenteita. Myös käytetty tietokone ja suoritusympäristö voivat vaikuttaa mittaustuloksiin.
+Tuloksista huomattiin, että Fringe Search oli usein nopeampi erityisesti suuremmissa ruudukoissa, joissa esteitä oli vähemmän. A\* oli puolestaan joissakin tapauksissa nopeampi, kun esteitä oli paljon. Molemmat algoritmit löysivät samoissa testitilanteissa yhtä pitkät reitit.
 
-Testauksen perusteella sain kuitenkin hyvän käsityksen siitä, miten algoritmit suoriutuvat erikokoisilla ruudukoilla ja erilaisilla estetiheyksillä.
+Testauksessa oli kuitenkin yksi rajoitus. Ruudukoihin luotiin tarkoituksella esteetön reitti lähtöpisteestä maaliin. Tämän vuoksi osa reiteistä saattoi olla melko helppoja, eivätkä ne välttämättä vastanneet monimutkaisempia reitinhakutilanteita.
+
+### 7.2 MovingAI-kartalla suoritettu testaus
+
+Palautteen perusteella tein lisäksi suorituskykytestejä MovingAI-tietokannan `maze512-1-0.map`-kartalla. Kartan koko on 512 × 512 ruutua. Testaukseen valittiin kartan skenaariotiedostosta kymmenen lähtö- ja maalipisteparia, joiden välinen etäisyys oli suuri.
+
+Jokaisessa skenaariossa molemmille algoritmeille tehtiin ensin yksi lämmittelyajo ja sen jälkeen kymmenen varsinaista mittausta. Algoritmien suoritusjärjestystä vaihdeltiin mittausten aikana, jotta suoritusjärjestys ei vaikuttaisi tuloksiin liikaa. Suoritusajat mitattiin millisekunteina.
+
+Alla olevassa taulukossa näkyvät kunkin skenaarion keskimääräiset suoritusajat sekä algoritmien löytämien reittien pituudet.
+
+|     Skenaario | Reitin pituus (ruutua) |    A\* (ms) | Fringe Search (ms) |
+| ------------: | ---------------------: | ----------: | -----------------: |
+|             1 |                   4642 |     389,321 |            375,510 |
+|             2 |                   4631 |     405,752 |            398,052 |
+|             3 |                   4725 |     596,635 |            565,032 |
+|             4 |                   4824 |     789,444 |            795,200 |
+|             5 |                   4829 |     533,997 |            511,236 |
+|             6 |                   4502 |     743,817 |            745,913 |
+|             7 |                   4812 |     547,833 |            522,910 |
+|             8 |                   4791 |     857,180 |            785,861 |
+|             9 |                   4385 |     786,996 |            739,205 |
+|            10 |                   4632 |     604,744 |            582,225 |
+| **Keskiarvo** |                      – | **625,572** |        **602,114** |
+
+Kun kymmenen skenaarion keskimääräisiä suoritusaikoja verrattiin, Fringe Search oli noin 3,75 % nopeampi kuin A*. Fringe Search oli nopeampi kahdeksassa skenaariossa kymmenestä. A* oli hieman nopeampi kahdessa skenaariossa.
+
+Molemmat algoritmit löysivät kaikissa skenaarioissa yhtä pitkän reitin. Myös tutkittujen ruutujen määrät olivat hyvin lähellä toisiaan. A\* tutki keskimäärin noin 102 984 yksilöllistä ruutua ja Fringe Search noin 102 963 ruutua.
+
+Tulosten perusteella algoritmien suorituskyvyssä ei ollut suurta eroa. Fringe Search oli kokonaisuutena hieman nopeampi, mutta tulos vaihteli skenaarioiden välillä. Myös mittausympäristö voi vaikuttaa suoritusaikoihin, joten tuloksista ei voi päätellä, että Fringe Search olisi aina A\*:ta nopeampi.
+
+MovingAI-kartan alkuperäiset skenaariot on tehty kahdeksansuuntaista liikkumista varten. Tässä projektissa algoritmit liikkuvat kuitenkin vain neljään suuntaan. Tämän vuoksi vertailin ainoastaan omien algoritmieni tuloksia samoilla kartoilla ja lähtö- sekä maalipisteillä. Reittien pituuksia ei siis verrattu suoraan MovingAI-aineiston ilmoittamiin optimaalisiin reittipituuksiin.
+
+### 7.3 Suorituskykytestauksen yhteenveto
+
+Testien perusteella molemmat algoritmit löysivät samoissa testitilanteissa yhtä pitkät reitit. Suoritusaikojen erot olivat melko pieniä, eikä kumpikaan algoritmi ollut kaikissa tilanteissa nopeampi.
+
+MovingAI-kartalla tehty testaus täydensi aiempia satunnaisilla ruudukoilla tehtyjä testejä. Sen avulla algoritmeja päästiin testaamaan myös suuremmalla kartalla ja pidemmillä reiteillä. Jatkokehityksessä testituloksia voisi havainnollistaa kuvaajilla, joista näkisi helpommin algoritmien suoritusajat ja tutkittujen ruutujen määrät eri testitilanteissa.
 
 ## 8. Yhteenveto
 
 Testauksen perusteella ohjelman tärkeimmät toiminnot toimivat suunnitellusti. Kaikki 29 yksikkötestiä menivät läpi ja testikattavuudeksi saatiin 97 %. Ruudukon ja reitinhakualgoritmien toimintaa testattiin useilla erilaisilla tilanteilla.
 
-Käyttöliittymän toiminta ja algoritmien vertailu tarkistettiin lisäksi manuaalisesti. Suorituskykyvertailussa molemmat algoritmit löysivät kaikista testatuista kartoista reitin, ja niiden suoritusajoissa havaittiin eroja ruudukon koon ja estetiheyden mukaan. Testauksen aikana löytyneet ongelmat on korjattu.
+Käyttöliittymän toiminta ja algoritmien vertailu tarkistettiin lisäksi manuaalisesti. Suorituskykyvertailussa molemmat algoritmit löysivät kaikista testatuista kartoista reitin ja niiden suoritusajoissa havaittiin eroja ruudukon koon ja estetiheyden mukaan. Testauksen aikana löytyneet ongelmat on korjattu.

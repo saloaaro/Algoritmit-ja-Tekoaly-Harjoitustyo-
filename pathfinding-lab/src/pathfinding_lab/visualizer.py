@@ -211,6 +211,10 @@ class PathfindingSovellus:
         self.valittu_algoritmi = "A*"
         self.toimintatila = "este"
 
+        # Esteiden maalaamisen tila
+        self.maalaus_aktiivinen = False
+        self.maalaus_lisaa = True
+
         # Reitinhaun tulokset
         self.tutkitut = set()
         self.reitti = None
@@ -250,6 +254,18 @@ class PathfindingSovellus:
 
             elif tapahtuma.type == pygame.MOUSEBUTTONDOWN:
                 self.kasittele_hiiri(tapahtuma)
+
+            elif tapahtuma.type == pygame.MOUSEBUTTONUP:
+                if tapahtuma.button == 1:
+                    self.maalaus_aktiivinen = False
+
+            elif tapahtuma.type == pygame.MOUSEMOTION:
+                if (
+                    self.maalaus_aktiivinen
+                    and tapahtuma.buttons[0]
+                    and self.toimintatila == "este"
+                ):
+                    self.kasittele_maalaus(tapahtuma.pos)
 
     def kasittele_nappain(self, nappain):
         """Käsittelee näppäimistön painallukset."""
@@ -308,12 +324,54 @@ class PathfindingSovellus:
             self.ruudukko.esteet.discard(koordinaatti)
 
         elif tapahtuma.button == 1:
+            if self.toimintatila == "este":
+                self.maalaus_aktiivinen = True
+
+            # Päätetään, lisätäänkö vai poistetaanko esteitä.
+                self.maalaus_lisaa = (
+                    koordinaatti not in self.ruudukko.esteet
+            )
+
+                self.kasittele_maalaus(tapahtuma.pos)
+                return
+
             self.muokkaa_ruutua(x, y, koordinaatti)
 
         self.tyhjenna_hakutulokset()
         self.tulosviesti = (
-            "Kartta muuttui. Suorita haku uudelleen."
-        )
+        "Kartta muuttui. Suorita haku uudelleen."
+    )
+
+    def kasittele_maalaus(self, sijainti):
+        """Lisää tai poistaa esteitä hiirtä liikuttamalla."""
+        hiiri_x, hiiri_y = sijainti
+
+        x = (hiiri_x - RUUDUKON_X) // self.ruudun_koko
+        y = (hiiri_y - RUUDUKON_Y) // self.ruudun_koko
+
+        if not self.ruudukko.on_ruudukossa(x, y):
+            return
+
+        koordinaatti = (x, y)
+
+        # Lähtö- ja maalipistettä ei voi muuttaa esteeksi.
+        if koordinaatti in (self.lahto, self.maali):
+            return
+
+        if self.maalaus_lisaa:
+            if koordinaatti not in self.ruudukko.esteet:
+                self.ruudukko.lisaa_este(x, y)
+                self.tyhjenna_hakutulokset()
+                self.tulosviesti = (
+                    "Kartta muuttui. Suorita haku uudelleen."
+                )
+
+        elif koordinaatti in self.ruudukko.esteet:
+            self.ruudukko.esteet.remove(koordinaatti)
+            self.tyhjenna_hakutulokset()
+            self.tulosviesti = (
+                "Kartta muuttui. Suorita haku uudelleen."
+            )
 
     def muokkaa_ruutua(self, x, y, koordinaatti):
         """Asettaa lähtö- tai maalipisteen tai muokkaa estettä."""

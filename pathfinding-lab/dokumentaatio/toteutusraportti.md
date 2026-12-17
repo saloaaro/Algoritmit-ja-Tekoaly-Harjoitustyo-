@@ -23,3 +23,5 @@ Sovelluksessa on graafinen käyttöliittymä, jonka avulla käyttäjä voi muoka
 Käyttöliittymässä voidaan myös vertailla molempia algoritmeja samalla ruudukolla. Vertailussa näytetään suoritusaikojen keskiarvo, pienin ja suurin suoritusaika sekä löydetyn reitin pituus ja tutkittujen ruutujen määrä.
 
 ## Puutteet ja jatkokehitys
+
+Jatkokehityksenä sovellukseen voisi lisätä esimerkiksi diagonaalisen liikkumisen, mahdollisuuden vertailla algoritmeja useammilla erilaisilla kartoilla sekä kuvaajia, joiden avulla suorituskykyeroja olisi helpompi havainnollistaa. Myös käyttöliittymää ja ohjelman rakennetta voisi kehittää edelleen esimerkiksi jakamalla käyttöliittymäluokan vastuita pienempiin kokonaisuuksiin sekä tehdä käyttöliittymästä käyttäjäystävällisemmän.

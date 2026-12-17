@@ -32,7 +32,7 @@ Ruudukossa voidaan määrittää lähtöpiste, maalipiste ja esteitä. Käyttäj
 
 Lähtöpiste ja maalipiste asetetaan valitsemalla ensin haluttu toiminto näppäimistöltä ja napsauttamalla sen jälkeen haluttua ruutua hiiren vasemmalla painikkeella.
 
-Esteitä lisätään valitsemalla E ja napsauttamalla ruutuja. Esteitä voidaan poistaa hiiren oikealla painikkeella.
+Esteitä lisätään valitsemalla E ja napsauttamalla ruutuja. Esteitä voi lisätä myös maalaamalla: pidä hiiren vasenta painiketta pohjassa ja liikuta hiirtä ruudukon päällä. Kaikki hiiren ohittamat ruudut muuttuvat esteiksi. Esteitä voidaan poistaa hiiren oikealla painikkeella.
 
 ## 3. Reitinhakualgoritmin valitseminen ja suorittaminen
 
